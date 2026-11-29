@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hisab Kitab | Finance dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css?v=4">
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <div>
+          <p class="eyebrow">PERSONAL FINANCE</p>
+          <h1>Hisab Kitab</h1>
+        </div>
+        <nav class="page-tabs" aria-label="Finance sections">
+          <button class="tab-button active" data-tab="dashboard" type="button">Overview</button>
+          <button class="tab-button" data-tab="expenses" type="button">Expenses</button>
+          <button class="tab-button" data-tab="income" type="button">Income</button>
+          <button id="logout" class="secondary" type="button">Log out</button>
+        </nav>
+      </header>
+
+      <section id="tab-dashboard" class="tab-panel">
+        <section class="summary">
+          <div>
+            <p class="eyebrow">SPENDING THIS MONTH</p>
+            <strong id="overview-spent">₹0.00</strong>
+          </div>
+          <span id="overview-month"></span>
+        </section>
+
+        <div class="analytics-grid">
+          <section class="card chart-section">
+            <p class="eyebrow">SPENDING BY CATEGORY</p>
+            <h2>Where your money goes</h2>
+            <p class="muted">Monthly spending in Indian rupees.</p>
+            <div class="chart-layout">
+              <div id="category-chart" class="pie-chart" role="img" aria-label="Spending by category"></div>
+              <div id="category-legend" class="chart-legend"></div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="list-head">
+              <div>
+                <p class="eyebrow">MONTHLY ANALYTICS</p>
+                <h2>How this month is going (INR)</h2>
+              </div>
+            </div>
+            <div class="analytics-stats">
+              <div><span>Income</span><strong id="analytic-income">₹0.00</strong></div>
+              <div><span>Suggested donation (10%)</span><strong id="analytic-donation">₹0.00</strong></div>
+              <div><span>Suggested savings (20%)</span><strong id="analytic-savings">₹0.00</strong></div>
+              <div><span>Change from last month</span><strong id="analytic-change">—</strong></div>
+              <div><span>Estimated month-end spend</span><strong id="analytic-projection">₹0.00</strong></div>
+            </div>
+          </section>
+        </div>
+
+
+        
+      </section>
+
+      <section id="tab-expenses" class="tab-panel hidden">
+        <div class="grid expense-grid">
+          <section class="card">
+            <div class="list-head">
+              <div><p class="eyebrow">YOUR RECORDS</p><h2>Expenses</h2></div>
+            </div>
+            <div class="filters">
+              <label>Search<input id="search" type="search" placeholder="Search title, notes, date…"></label>
+              <label>Category<select id="category-filter"></select></label>
+              <label>From<input id="from-date" type="date"></label>
+              <label>To<input id="to-date" type="date"></label>
+              <label>Minimum amount<input id="min-amount" type="number" min="0" step="0.01"></label>
+              <button id="clear-filters" class="secondary" type="button">Clear filters</button>
+            </div>
+            <p id="expense-message" class="muted" aria-live="polite">Loading…</p>
+            <div id="expenses"></div>
+            <div class="pagination">
+              <button id="previous-page" class="secondary" type="button">Previous</button>
+              <span id="page-info" class="muted">Page 1</span>
+              <button id="next-page" class="secondary" type="button">Next</button>
+            </div>
+          </section>
+
+          <form id="expense-form" class="card">
+            <p class="eyebrow">MONEY OUT</p>
+            <h2 id="expense-form-heading">Add an expense</h2>
+            <label>What was it for?<input name="title" required maxlength="120" placeholder="e.g. Groceries"></label>
+            <div class="cols">
+              <label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label>
+            </div>
+            <div class="cols">
+              <label>Category<select name="category" required></select></label>
+              <label>Payment method<select name="payment_method"><option value="">Choose one</option><option>UPI</option><option>Card</option><option>Cash</option><option>Bank transfer</option><option>Other</option></select></label>
+            </div>
+            <label>Date<input name="date" type="date" required></label>
+            <label>Notes<textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+            <p id="expense-error" class="error" role="alert"></p>
+            <button id="save-expense" class="primary">Save expense</button>
+            <button id="cancel-expense-edit" class="secondary hidden" type="button">Cancel edit</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="tab-income" class="tab-panel hidden">
+        <section class="summary"><div><p class="eyebrow">INCOME THIS MONTH</p><strong id="income-total">₹0.00</strong></div><span id="income-count">0 entries</span></section>
+        <div class="grid">
+          <form id="income-form" class="card">
+            <p class="eyebrow">MONEY IN</p><h2 id="income-form-heading">Add income</h2>
+            <label>Income source<input name="source" required maxlength="120" placeholder="e.g. Salary"></label>
+            <label>Amount in rupees<input name="amount" type="number" min="0.01" step="0.01" required></label>
+            <label>Date<input name="date" type="date" required></label>
+            <label>Notes<textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+            <p id="income-error" class="error" role="alert"></p>
+            <button class="primary">Save income</button><button id="cancel-income-edit" class="secondary hidden" type="button">Cancel edit</button>
+          </form>
+          <section class="card"><h2>Income entries</h2><p id="income-message" class="muted" aria-live="polite"></p><div id="income-records"></div></section>
+        </div>
+      </section>
+
+      
+
+      
+
+      
+
+      <footer>Hisab Kitab saves your records in a local SQLite database.</footer>
+    </main>
+    <script src="/static/auth-ui.js" defer></script>
+    <script src="/static/app.js?v=11" defer></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+# Python's local virtual environment and cache files
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# The local database contains account and personal finance data
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Mac and editor files
+.DS_Store
+.vscode/

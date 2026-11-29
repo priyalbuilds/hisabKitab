@@ -1,0 +1,699 @@
+/* Shared fonts used by page headings and buttons. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f7f2;
+  color: #20261f;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: auto;
+  padding: 34px 24px;
+}
+
+header, .list-head, .summary, .expense-top, .expense-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+header {
+  margin-bottom: 24px;
+}
+
+h1, h2, strong {
+  font-family: Manrope, sans-serif;
+  margin: 0;
+}
+
+h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+
+h2 {
+  font-size: 19px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+  color: #748174;
+  margin: 0 0 5px;
+}
+
+.muted {
+  color: #778078;
+  font-size: 13px;
+}
+
+a {
+  color: #426b48;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.summary {
+  background: #e8f0e6;
+  border: 1px solid #dce7d9;
+  border-radius: 15px;
+  padding: 19px 22px;
+  margin-bottom: 18px;
+}
+
+.summary strong {
+  font-size: 31px;
+}
+
+.summary span {
+  font-size: 13px;
+  color: #687269;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(300px, .85fr) minmax(0, 1.3fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e7eae4;
+  border-radius: 15px;
+  padding: 21px;
+  box-shadow: 0 4px 18px #23331a08;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #525c53;
+  margin: 14px 0;
+}
+
+input, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid #dfe3dc;
+  border-radius: 8px;
+  padding: 10px 11px;
+  font: inherit;
+  font-size: 14px;
+  background: #fff;
+}
+
+input:focus, textarea:focus {
+  outline: 2px solid #b9d1b9;
+  border-color: #638267;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 13px;
+  font: 600 13px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.primary {
+  background: #426b48;
+  color: white;
+}
+
+.secondary {
+  background: #eff2ed;
+  color: #4f5e50;
+}
+
+.hidden {
+  display: none!important;
+}
+
+.error {
+  color: #ae3d35;
+  font-size: 12px;
+  min-height: 17px;
+}
+
+.list-head {
+  margin-bottom: 17px;
+}
+
+.expense {
+  border: 1px solid #eceeea;
+  border-radius: 11px;
+  padding: 14px;
+  margin-top: 9px;
+}
+
+.expense-top {
+  align-items: start;
+}
+
+.expense-name {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.amount {
+  font: 700 16px Manrope, sans-serif;
+  white-space: nowrap;
+}
+
+.meta {
+  font-size: 12px;
+  color: #778078;
+  margin-top: 5px;
+}
+
+.expense-bottom {
+  margin-top: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 7px;
+}
+
+.actions button {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+.delete {
+  background: #fbefed;
+  color: #a7443d;
+}
+
+footer {
+  text-align: center;
+  color: #778078;
+  font-size: 12px;
+  margin-top: 22px;
+}
+
+@media (max-width:740px) {
+  .wrap {
+    padding: 23px 15px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .summary strong {
+    font-size: 27px;
+  }
+}
+
+@media (max-width:420px) {
+  .cols {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .card {
+    padding: 17px;
+  }
+}
+
+/* Navigation links and shared status badges. */
+nav {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #687269;
+}
+
+nav a.current {
+  color: #315b37;
+  border-bottom: 2px solid #638267;
+  padding-bottom: 4px;
+}
+
+.badge {
+  font-size: 11px;
+  border-radius: 20px;
+  padding: 5px 9px;
+  background: #edf3ed;
+  color: #426b48;
+}
+
+select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid #dfe3dc;
+  border-radius: 8px;
+  padding: 10px 11px;
+  font: inherit;
+  font-size: 14px;
+  background: #fff;
+}
+
+/* Search, category, and date controls above the expense list. */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 10px;
+  align-items: end;
+  border-top: 1px solid #eceeea;
+  padding-top: 8px;
+  margin: 4px 0 15px;
+}
+
+.filters label {
+  margin: 8px 0;
+}
+
+.filters button {
+  margin-bottom: 8px;
+}
+
+@media (max-width:430px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sign-in page layout. */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth-card {
+  width: min(100%, 430px);
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #e7eae4;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px #23331a0c;
+}
+
+.auth-brand {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #eceeea;
+}
+
+.auth-brand h1 {
+  margin: 0 0 6px;
+}
+
+.auth-heading {
+  padding-top: 24px;
+}
+
+.auth-heading h2 {
+  margin: 0 0 7px;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.auth-foot, .auth-switch {
+  font-size: 12px;
+  color: #778078;
+  line-height: 1.5;
+}
+
+.auth-foot {
+  border-top: 1px solid #eceeea;
+  margin-top: 20px;
+  padding-top: 14px;
+}
+
+.auth-switch {
+  margin-top: 14px;
+}
+
+nav button {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+@media (max-width:500px) {
+  .auth-card {
+    padding: 24px;
+  }
+}
+
+/* Pie chart and its category legend. */
+.chart-section {
+  border-top: 1px solid #eceeea;
+  padding: 16px 0 14px;
+  margin-top: 4px;
+}
+
+.chart-section h3 {
+  font: 600 15px Manrope, sans-serif;
+  margin: 0 0 12px;
+}
+
+.chart-layout {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 156px;
+}
+
+.pie-chart {
+  width: 148px;
+  height: 148px;
+  flex: 0 0 148px;
+  border-radius: 50%;
+  background: #e8ece7;
+  box-shadow: inset 0 0 0 1px #fff;
+}
+
+.chart-legend {
+  display: grid;
+  gap: 8px;
+  max-height: 160px;
+  overflow: auto;
+}
+
+.legend-item {
+  display: grid;
+  grid-template-columns: 10px minmax(70px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.legend-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #596259;
+}
+
+.legend-value {
+  font-weight: 600;
+  color: #333b33;
+  white-space: nowrap;
+}
+
+.chart-empty {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #778078;
+  font-size: 12px;
+  width: 100%;
+}
+
+@media (max-width:420px) {
+  .chart-layout {
+    gap: 14px;
+  }
+  .pie-chart {
+    width: 120px;
+    height: 120px;
+    flex-basis: 120px;
+  }
+  .legend-item {
+    grid-template-columns: 9px minmax(55px, 1fr) auto;
+    gap: 6px;
+    font-size: 11px;
+  }
+}
+
+.chart-section {
+  border-top: 0;
+  padding: 18px 20px;
+  margin-top: 0;
+}
+
+.expense-grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, .8fr);
+  align-items: start;
+}
+
+.expense-grid>.card {
+  min-width: 0;
+}
+
+@media (max-width:760px) {
+  .expense-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tabs keep the finance tools on one page. */
+.page-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.tab-button {
+  background: transparent;
+  color: #526052;
+}
+
+.tab-button.active {
+  background: #e8f0e6;
+  color: #315b37;
+}
+
+.tab-panel {
+  margin-top: 18px;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.analytics-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.analytics-stats div {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  background: #f5f7f2;
+  border-radius: 9px;
+}
+
+.analytics-stats span {
+  color: #687269;
+  font-size: 12px;
+}
+
+.analytics-stats strong {
+  font: 700 16px Manrope, sans-serif;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (max-width: 760px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-tabs {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .analytics-stats {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* Dark colors are shared by the dashboard and the sign-in page. */
+:root {
+  color-scheme: dark;
+  scrollbar-color: #46574b #121a15;
+}
+
+body {
+  background: #101713;
+  color: #edf4ee;
+}
+
+.eyebrow,
+.muted,
+.meta,
+footer,
+.summary span,
+.analytics-stats span,
+.auth-foot,
+.auth-switch {
+  color: #a2b0a5;
+}
+
+a,
+nav a.current {
+  color: #9ed6a7;
+}
+
+nav a {
+  color: #b4c1b7;
+}
+
+.summary,
+.analytics-stats div,
+.card,
+.auth-card {
+  background: #17211b;
+  border-color: #2c3a30;
+  box-shadow: 0 8px 24px #0005;
+}
+
+.expense {
+  background: #1b2720;
+  border-color: #304035;
+}
+
+label {
+  color: #d1ddd3;
+}
+
+input,
+textarea,
+select {
+  color: #edf4ee;
+  background: #101813;
+  border-color: #3a4b3f;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #829187;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline-color: #6da879;
+  border-color: #80b58a;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #edf4ee;
+  box-shadow: 0 0 0 1000px #101813 inset;
+}
+
+button.secondary,
+.tab-button {
+  color: #d4e1d6;
+  background: #26352b;
+}
+
+.tab-button.active {
+  color: #c0edc7;
+  background: #294332;
+}
+
+button.secondary:hover,
+.tab-button:hover {
+  background: #34483a;
+}
+
+.primary {
+  color: #102016;
+  background: #91c99b;
+}
+
+.primary:hover {
+  background: #a6d9ae;
+}
+
+.badge {
+  color: #bde8c4;
+  background: #294332;
+}
+
+.delete {
+  color: #ffb7ae;
+  background: #3a2524;
+}
+
+.error {
+  color: #ff9d93;
+}
+
+.chart-section,
+.filters,
+.auth-brand,
+.auth-foot {
+  border-color: #304035;
+}
+
+.pie-chart {
+  background-color: #26352b;
+  box-shadow: inset 0 0 0 1px #17211b;
+}
+
+.legend-name,
+.legend-value,
+.chart-empty {
+  color: #d1ddd3;
+}
+
+.analytics-stats strong,
+.chart-section h3,
+h1,
+h2,
+h3,
+strong {
+  color: #edf4ee;
+}
+
+progress {
+  accent-color: #91c99b;
+}
